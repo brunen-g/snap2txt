@@ -46,14 +46,22 @@ def save_project_structure_and_files(root_path, output_file, ignore_list=None, w
         for file in files:
             rel_dir = os.path.relpath(root, root_path)
             rel_file = os.path.join(rel_dir, file)
-            project_structure.append(rel_file.replace("\\", "/"))
+            
+            # Нормализуем путь для структуры проекта
+            normalized_path = rel_file.replace("\\", "/")
+            # Для корневой директории убираем "./"
+            if normalized_path.startswith("./"):
+                normalized_path = normalized_path[2:]
+            
+            project_structure.append(normalized_path)
 
             try:
                 with open(os.path.join(root, file), 'r') as f:
                     content = f.read()
-                file_contents.append(f"{file}:\n```\n{content}\n```\n")
+                # Используем относительный путь вместо просто имени файла
+                file_contents.append(f"{normalized_path}:\n```\n{content}\n```\n")
             except Exception as e:
-                file_contents.append(f"{file}:\n```\nError reading file: {e}\n```\n")
+                file_contents.append(f"{normalized_path}:\n```\nError reading file: {e}\n```\n")
 
     with open(output_file, 'w') as f:
         f.write("Project Structure:\n")
