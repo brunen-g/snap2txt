@@ -121,7 +121,7 @@ def main():
     )
 
     parser.add_argument(
-        "--absolute-paths",
+        "--ap",
         help="Use absolute file paths instead of relative paths",
         action="store_true"
     )
