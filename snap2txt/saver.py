@@ -141,7 +141,7 @@ def main():
         'project_contents.txt',
         ignore_list,
         whitelist,
-        absolute_paths=args.absolute_paths
+        absolute_paths=args.ap
     )
 
 
